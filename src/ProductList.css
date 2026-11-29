@@ -89,7 +89,7 @@ body {
 .product-price {
     color: #e74c3c;
     font-size: 1.2rem;
-    margin-bottom: 10px;
+    margin: 5px 0;
 }
 
 .product-image {
@@ -159,7 +159,14 @@ body {
     justify-content: center;
     width: 650px;
     font-size: 19px;
+    gap: 20px;
 }
+
+.nav-links {
+    width: 600px;
+    text-align: center;
+}
+
 .cart{
     color: white;
     display: flex;
