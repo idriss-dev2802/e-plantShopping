@@ -1,14 +1,15 @@
-import React, { useState, useEffect } from "react";
+// eslint-disable-next-line no-unused-vars
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux"; // Ajoutez useSelector
 import "./ProductList.css";
 import CartItem from "./CartItem";
 import { addItem } from "./CartSlice";
+// eslint-disable-next-line react/prop-types
 function ProductList({ onHomeClick }) {
   const [showCart, setShowCart] = useState(false);
   const dispatch = useDispatch(); // Initialize the useDispatch hook
+  // eslint-disable-next-line no-unused-vars
   const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
-  const [addedToCart, setAddedToCart] = useState({}); // State to track if a plant has been added to the cart
-  // Récupérer les articles du panier depuis Redux (vérifiez le nom 'cart' dans votre store.js)
 
   const plantsArray = [
     {
@@ -302,12 +303,11 @@ function ProductList({ onHomeClick }) {
 
   const handleAddToCart = (product) => {
     dispatch(addItem(product)); // Dispatch the action to add the product to the cart (Redux action)
+  };
 
-    setAddedToCart((prevState) => ({
-      // Update the local state to reflect that the product has been added
-      ...prevState, // Spread the previous state to retain existing entries
-      [product.name]: true, // Set the current product's name as a key with value 'true' to mark it as added
-    }));
+  // Vérifie directement dans Redux si la plante est déjà dans le panier
+  const isItemInCart = (plantName) => {
+    return cartItems.some((item) => item.name === plantName);
   };
 
   return (
@@ -358,23 +358,9 @@ function ProductList({ onHomeClick }) {
                     id="mainIconPathAttribute"
                   ></path>
                 </svg>
-              {/* Affichage du compteur (0 au départ, puis s'incrémente) */}
-              <span
-                className="cart_quantity_count"
-                //   style={{
-                //     position: 'absolute',
-                //     top: '50%',
-                //     left: '55%',
-                //     transform: 'translate(-50%, -50%)',
-                //     color: '#faf9f9',
-                //     fontSize: '30px',
-                //     fontWeight: 'bold',
-                //   }}
-              >
-                {totalQuantity}
-              </span>
+                {/* Affichage du compteur (0 au départ, puis s'incrémente) */}
+                <span className="cart_quantity_count">{totalQuantity}</span>
               </h1>
-
             </a>
           </div>
         </div>
@@ -398,11 +384,11 @@ function ProductList({ onHomeClick }) {
                     <p className="product-description">{plant.description}</p>
                     <p className="product-price">{plant.cost}</p>
                     <button
-                      className={`product-button ${addedToCart[plant.name] ? "added-to-cart" : ""}`}
+                      className={`product-button ${isItemInCart(plant.name) ? "added-to-cart" : ""}`}
                       onClick={() => handleAddToCart(plant)}
-                      disabled={addedToCart[plant.name]}
+                      disabled={isItemInCart(plant.name)}
                     >
-                      {addedToCart[plant.name]
+                      {isItemInCart(plant.name)
                         ? "Added to Cart"
                         : "Add to Cart"}
                     </button>
